@@ -12,9 +12,10 @@ def get_env(name: str) -> str:
 
 
 def generate_script_with_gemini(api_key: str) -> str:
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.5-flash:generateContent?key={api_key}"
+        f"{model}:generateContent?key={api_key}"
     )
 
     prompt = (
